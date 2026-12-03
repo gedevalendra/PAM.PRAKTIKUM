@@ -1,35 +1,31 @@
-This is a Kotlin Multiplatform project targeting Android, iOS, Desktop (JVM).
+# Dokumentasi Latihan Mandiri Minggu 4
 
-* [/iosApp](./iosApp/iosApp) contains an iOS application. Even if you’re sharing your UI with Compose Multiplatform,
-  you need this entry point for your iOS app. This is also where you should add SwiftUI code for your project.
+## Mengulangi Kesalahan
+![Mengulangi Kesalahan](./image/MengulangiKesalahan.png)
 
-* [/shared](./shared/src) is for code that will be shared across your Compose Multiplatform applications.
-  It contains several subfolders:
-  - [commonMain](./shared/src/commonMain/kotlin) is for code that’s common for all targets.
-  - Other folders are for Kotlin code that will be compiled for only the platform indicated in the folder name.
-    For example, if you want to use Apple’s CoreCrypto for the iOS part of your Kotlin app,
-    the [iosMain](./shared/src/iosMain/kotlin) folder would be the right place for such calls.
-    Similarly, if you want to edit the Desktop (JVM) specific part, the [jvmMain](./shared/src/jvmMain/kotlin)
-    folder is the appropriate location.
+## Hasil Perbaikan Kesalahan
+![Hasil Perbaikan Kesalahan](./image/HasilPerbaikanKesalahan.png)
 
-### Running the apps
+## Diagram Panah: State Turun, Event Naik
+```mermaid
+flowchart TD
+    FL["FormLaporan (State Owner)<br/>judul, lokasi, deskripsi, galatJudul"]
 
-Use the run configurations provided by the run widget in your IDE's toolbar. You can also use these commands and options:
+    KT1["KolomTeks (Judul)"]
+    KT2["KolomTeks (Lokasi)"]
+    KT3["KolomTeks (Deskripsi)"]
+    PR["Text (Pratinjau)"]
+    BTN["Button (Kosongkan)"]
 
-- Android app: `./gradlew :androidApp:assembleDebug`
-- Desktop app:
-  - Hot reload: `./gradlew :desktopApp:hotRun --auto`
-  - Standard run: `./gradlew :desktopApp:run`
-- iOS app: open the [/iosApp](./iosApp) directory in Xcode and run it from there.
+    FL -- "State turun: value, label, pesanGalat" --> KT1
+    KT1 -- "Event naik: onValueChange" --> FL
 
-### Running tests
+    FL -- "State turun: value, label" --> KT2
+    KT2 -- "Event naik: onValueChange" --> FL
 
-Use the run button in your IDE's editor gutter, or run tests using Gradle tasks:
+    FL -- "State turun: value, label" --> KT3
+    KT3 -- "Event naik: onValueChange" --> FL
 
-- Android tests: `./gradlew :shared:testAndroidHostTest`
-- Desktop tests: `./gradlew :shared:jvmTest`
-- iOS tests: `./gradlew :shared:iosSimulatorArm64Test`
-
----
-
-Learn more about [Kotlin Multiplatform](https://www.jetbrains.com/help/kotlin-multiplatform-dev/get-started.html)…
+    FL -- "State turun: judul, lokasi, deskripsi" --> PR
+    BTN -- "Event naik: onClick" --> FL
+```
