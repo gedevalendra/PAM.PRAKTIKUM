@@ -8,3 +8,17 @@
 
 ## Diagram Panah: State Turun, Event Naik
 ![Diagram Panah State Turun Event Naik](./image/DiagramStateTurunEventNaik.png)
+
+## Bagian 3: ViewModel dan MVVM
+
+### Layar HP Normal
+![Layar HP Normal](./image/LayarHPNormal.png)
+
+### Layar HP Diputar
+![Layar HP Diputar](./image/LayarHPDiputar.png)
+
+### Mengirim Laporan
+![Mengirim Laporan](./image/MengirimLaporan.png)
+
+### Laporan Terkirim
+![Laporan Terkirim](./image/LaporanTerkirim.png)
