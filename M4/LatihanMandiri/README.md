@@ -22,3 +22,6 @@
 
 ### Laporan Terkirim
 ![Laporan Terkirim](./image/LaporanTerkirim.png)
+
+### Hasil Run StateFlow (Kotlin Playground)
+![Hasil Run StateFlow](./image/PG-1.png)
