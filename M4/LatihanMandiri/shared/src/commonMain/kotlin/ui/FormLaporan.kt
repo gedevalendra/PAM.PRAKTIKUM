@@ -11,22 +11,38 @@ import androidx.compose.runtime.setValue
 
 @Composable
 fun FormLaporan() {
-    var judul by rememberSaveable { mutableStateOf("") }
-    var lokasi by rememberSaveable { mutableStateOf("") }
+    // Gaya 1: MutableState<String> dengan .value
+    val judulGaya1 = rememberSaveable { mutableStateOf("") }
+
+    // Gaya 2: Property delegate (by) dengan getValue & setValue
+    var judulGaya2 by rememberSaveable { mutableStateOf("") }
+
+    // Gaya 3: Destructuring declaration (value, setValue)
+    val (judulGaya3, setJudulGaya3) = rememberSaveable { mutableStateOf("") }
 
     Column {
+        // Gaya 1
         TextField(
-            value = judul,
-            onValueChange = { judul = it },
-            label = { Text("Judul") }
+            value = judulGaya1.value,
+            onValueChange = { judulGaya1.value = it },
+            label = { Text("Judul (Gaya 1: .value)") }
         )
+        Text("${judulGaya1.value.length} dari 40 karakter")
 
-        Text("${judul.length} dari 40 karakter")
-
+        // Gaya 2
         TextField(
-            value = lokasi,
-            onValueChange = { lokasi = it },
-            label = { Text("Lokasi") }
+            value = judulGaya2,
+            onValueChange = { judulGaya2 = it },
+            label = { Text("Judul (Gaya 2: by)") }
         )
+        Text("${judulGaya2.length} dari 40 karakter")
+
+        // Gaya 3
+        TextField(
+            value = judulGaya3,
+            onValueChange = { setJudulGaya3(it) },
+            label = { Text("Judul (Gaya 3: destructuring)") }
+        )
+        Text("${judulGaya3.length} dari 40 karakter")
     }
 }
