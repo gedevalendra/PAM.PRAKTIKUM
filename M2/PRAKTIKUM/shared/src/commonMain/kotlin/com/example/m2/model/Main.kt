@@ -10,6 +10,9 @@ fun main() {
 
     // Langkah 2: sealed class StatusLaporan
     println(warna(a.status))
+    val statusDitolak = StatusLaporan.Ditolak("Laporan duplikat")
+    println(warna(statusDitolak))
+    println(statusDitolak.label())
 
     // Langkah 3: null safety (?. dan ?:)
     val foto: String? = a.fotoUrl
