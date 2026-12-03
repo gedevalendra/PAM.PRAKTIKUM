@@ -25,3 +25,12 @@
 
 ### Hasil Run StateFlow (Kotlin Playground)
 ![Hasil Run StateFlow](./image/PG-1.png)
+
+### Penyimpanan Laporan (Daftar Laporan)
+![Penyimpanan Laporan](./image/PenyimpananLaporan.png)
+
+### Selesai Membuat Laporan
+![Selesai Membuat Laporan](./image/SelesaiMembuatLaporan.png)
+
+### Daftar Laporan Terbaru
+![Daftar Laporan Terbaru](./image/DaftarLaporanTerbaru.png)
