@@ -11,3 +11,8 @@ fun SapaanPelapor(nama: String) {
         fontSize = 24.sp
     )
 }
+
+@Composable
+fun PanggilSapaan() {
+    SapaanPelapor(nama = "Rina")
+}

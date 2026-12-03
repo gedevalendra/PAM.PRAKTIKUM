@@ -1,4 +1,4 @@
-# Latihan Mandiri - Compose Multiplatform
+# Latihan Mandiri KMP
 
 ## Hasil Run Desktop
 
