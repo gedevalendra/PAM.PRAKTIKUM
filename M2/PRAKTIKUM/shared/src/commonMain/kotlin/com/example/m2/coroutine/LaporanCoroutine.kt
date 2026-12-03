@@ -20,8 +20,7 @@ suspend fun ambilLaporan(id: Int): Laporan {
 }
 
 suspend fun ambilRiwayat(id: Int): List<String> {
-    // Diubah dari delay(800) menjadi delay(1500) sesuai Tugas 1
-    delay(1500)
+    delay(800)
     return listOf(
         "Laporan #$id dibuat",
         "Laporan #$id sedang diproses oleh Pak Joko"
@@ -41,5 +40,14 @@ suspend fun ukurBersamaan(id: Int): Duration = measureTime {
         val laporan = deferredLaporan.await()
         val riwayat = deferredRiwayat.await()
         println("[Bersamaan] ${laporan.judul} (${riwayat.size} riwayat)")
+    }
+}
+
+// Tugas 2: Contoh anti-pattern async { }.await() satu baris
+suspend fun ukurAsyncAwaitSatuBaris(id: Int): Duration = measureTime {
+    coroutineScope {
+        val laporan = async { ambilLaporan(id) }.await()
+        val riwayat = async { ambilRiwayat(id) }.await()
+        println("[async.await 1 baris] ${laporan.judul} (${riwayat.size} riwayat)")
     }
 }

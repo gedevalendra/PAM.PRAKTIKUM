@@ -7,5 +7,8 @@ fun main() = runBlocking {
     println("Waktu berurutan : ${waktuBerurutan.inWholeMilliseconds} ms")
 
     val waktuBersamaan = ukurBersamaan(7)
-    println("Waktu bersamaan : ${waktuBersamaan.inWholeMilliseconds} ms")
+    println("Waktu bersamaan          : ${waktuBersamaan.inWholeMilliseconds} ms")
+
+    val waktuSatuBaris = ukurAsyncAwaitSatuBaris(7)
+    println("Waktu async.await 1 baris: ${waktuSatuBaris.inWholeMilliseconds} ms")
 }
