@@ -3,6 +3,7 @@ package ui
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.Button
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -52,5 +53,15 @@ fun FormLaporan() {
             text = "Pratinjau: $judul di $lokasi — $deskripsi",
             modifier = Modifier.padding(vertical = 12.dp)
         )
+
+        Button(
+            onClick = {
+                judul = ""
+                lokasi = ""
+                deskripsi = ""
+            }
+        ) {
+            Text("Kosongkan")
+        }
     }
 }
