@@ -1,48 +1,56 @@
 package ui
 
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextField
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.dp
 
 @Composable
 fun FormLaporan() {
-    // Gaya 1: MutableState<String> dengan .value
-    val judulGaya1 = rememberSaveable { mutableStateOf("") }
+    var judul by rememberSaveable { mutableStateOf("") }
+    var lokasi by rememberSaveable { mutableStateOf("") }
+    var deskripsi by rememberSaveable { mutableStateOf("") }
 
-    // Gaya 2: Property delegate (by) dengan getValue & setValue
-    var judulGaya2 by rememberSaveable { mutableStateOf("") }
+    val galatJudul = if (judul.length in 1..2) {
+        "Minimal 3 huruf"
+    } else {
+        null
+    }
 
-    // Gaya 3: Destructuring declaration (value, setValue)
-    val (judulGaya3, setJudulGaya3) = rememberSaveable { mutableStateOf("") }
-
-    Column {
-        // Gaya 1
-        TextField(
-            value = judulGaya1.value,
-            onValueChange = { judulGaya1.value = it },
-            label = { Text("Judul (Gaya 1: .value)") }
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(16.dp)
+    ) {
+        KolomTeks(
+            label = "Judul",
+            value = judul,
+            onValueChange = { judul = it },
+            pesanGalat = galatJudul
         )
-        Text("${judulGaya1.value.length} dari 40 karakter")
 
-        // Gaya 2
-        TextField(
-            value = judulGaya2,
-            onValueChange = { judulGaya2 = it },
-            label = { Text("Judul (Gaya 2: by)") }
+        KolomTeks(
+            label = "Lokasi",
+            value = lokasi,
+            onValueChange = { lokasi = it }
         )
-        Text("${judulGaya2.length} dari 40 karakter")
 
-        // Gaya 3
-        TextField(
-            value = judulGaya3,
-            onValueChange = { setJudulGaya3(it) },
-            label = { Text("Judul (Gaya 3: destructuring)") }
+        KolomTeks(
+            label = "Deskripsi",
+            value = deskripsi,
+            onValueChange = { deskripsi = it }
         )
-        Text("${judulGaya3.length} dari 40 karakter")
+
+        Text(
+            text = "Pratinjau: $judul di $lokasi — $deskripsi",
+            modifier = Modifier.padding(vertical = 12.dp)
+        )
     }
 }
