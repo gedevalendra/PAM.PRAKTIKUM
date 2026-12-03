@@ -25,7 +25,8 @@ fun FormLaporanScreen(
         KolomTeks(
             label = "Judul",
             value = state.judul,
-            onValueChange = vm::ubahJudul
+            onValueChange = vm::ubahJudul,
+            pesanGalat = state.galatJudul
         )
 
         KolomTeks(
