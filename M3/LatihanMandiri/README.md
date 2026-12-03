@@ -27,3 +27,7 @@
 #### `Arrangement.Center`
 
 ![LayarDaftar Center](image/center.png)
+
+### 4. Pembuktian Urutan Modifier (`padding(16.dp).background(...).padding(8.dp)`)
+
+![Pembuktian Padding dan Background](image/Padding.png)
