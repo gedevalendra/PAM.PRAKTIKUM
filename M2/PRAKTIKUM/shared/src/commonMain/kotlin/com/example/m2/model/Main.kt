@@ -27,4 +27,9 @@ fun main() {
     val belum = listOf(a, laporanDiproses).filter { it.status is StatusLaporan.Baru }
     println(belum.map { it.ringkas() })
     println(laporanDiproses.status.label())
+
+    // Tugas 3: Laporan.adaFoto() tanpa operator !!
+    val laporanDenganFoto = a.copy(id = 9, fotoUrl = "https://kampus.itera.ac.id/foto/9.jpg")
+    println("a.adaFoto(): ${a.adaFoto()}")
+    println("laporanDenganFoto.adaFoto(): ${laporanDenganFoto.adaFoto()}")
 }
