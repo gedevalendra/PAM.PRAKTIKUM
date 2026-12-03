@@ -11,4 +11,7 @@ fun main() = runBlocking {
 
     val waktuSatuBaris = ukurAsyncAwaitSatuBaris(7)
     println("Waktu async.await 1 baris: ${waktuSatuBaris.inWholeMilliseconds} ms")
+
+    val detail = muatDetail(7)
+    println("[muatDetail IO] ${detail.laporan.judul} | riwayat: ${detail.riwayat}")
 }
