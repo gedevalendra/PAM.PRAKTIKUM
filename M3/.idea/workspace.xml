@@ -1,0 +1,215 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="AutoImportSettings">
+    <option name="autoReloadType" value="NONE" />
+  </component>
+  <component name="ChangeListManager">
+    <list default="true" id="914aa4ae-3287-4431-aa4a-b9404381f9c8" name="Changes" comment="">
+      <change beforePath="$PROJECT_DIR$/../M2/LatihanMandiri/shared/src/commonMain/kotlin/com/example/m2/App.kt" beforeDir="false" afterPath="$PROJECT_DIR$/../M2/LatihanMandiri/shared/src/commonMain/kotlin/com/example/m2/App.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../M2/NewsFeedSimulator/README.md" beforeDir="false" afterPath="$PROJECT_DIR$/../M2/NewsFeedSimulator/README.md" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../M2/PRAKTIKUM/.gitignore" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../M2/PRAKTIKUM/README.md" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../M2/PRAKTIKUM/androidApp/build.gradle.kts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../M2/PRAKTIKUM/androidApp/proguard-rules.pro" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../M2/PRAKTIKUM/androidApp/src/main/AndroidManifest.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../M2/PRAKTIKUM/androidApp/src/main/kotlin/com/example/m2/MainActivity.kt" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../M2/PRAKTIKUM/androidApp/src/main/res/drawable-v24/ic_launcher_foreground.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../M2/PRAKTIKUM/androidApp/src/main/res/drawable/ic_launcher_background.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../M2/PRAKTIKUM/androidApp/src/main/res/mipmap-anydpi-v26/ic_launcher.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../M2/PRAKTIKUM/androidApp/src/main/res/mipmap-anydpi-v26/ic_launcher_round.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../M2/PRAKTIKUM/androidApp/src/main/res/mipmap-hdpi/ic_launcher.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../M2/PRAKTIKUM/androidApp/src/main/res/mipmap-hdpi/ic_launcher_round.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../M2/PRAKTIKUM/androidApp/src/main/res/mipmap-mdpi/ic_launcher.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../M2/PRAKTIKUM/androidApp/src/main/res/mipmap-mdpi/ic_launcher_round.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../M2/PRAKTIKUM/androidApp/src/main/res/mipmap-xhdpi/ic_launcher.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../M2/PRAKTIKUM/androidApp/src/main/res/mipmap-xhdpi/ic_launcher_round.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../M2/PRAKTIKUM/androidApp/src/main/res/mipmap-xxhdpi/ic_launcher.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../M2/PRAKTIKUM/androidApp/src/main/res/mipmap-xxhdpi/ic_launcher_round.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../M2/PRAKTIKUM/androidApp/src/main/res/mipmap-xxxhdpi/ic_launcher.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../M2/PRAKTIKUM/androidApp/src/main/res/mipmap-xxxhdpi/ic_launcher_round.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../M2/PRAKTIKUM/androidApp/src/main/res/values/strings.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../M2/PRAKTIKUM/build.gradle.kts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../M2/PRAKTIKUM/desktopApp/bin/main/com/example/m2/main.kt" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../M2/PRAKTIKUM/desktopApp/build.gradle.kts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../M2/PRAKTIKUM/desktopApp/src/main/kotlin/com/example/m2/main.kt" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../M2/PRAKTIKUM/gradle.properties" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../M2/PRAKTIKUM/gradle/gradle-daemon-jvm.properties" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../M2/PRAKTIKUM/gradle/libs.versions.toml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../M2/PRAKTIKUM/gradle/wrapper/gradle-wrapper.jar" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../M2/PRAKTIKUM/gradle/wrapper/gradle-wrapper.properties" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../M2/PRAKTIKUM/gradlew" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../M2/PRAKTIKUM/gradlew.bat" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../M2/PRAKTIKUM/iosApp/Configuration/Config.xcconfig" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../M2/PRAKTIKUM/iosApp/iosApp.xcodeproj/project.pbxproj" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../M2/PRAKTIKUM/iosApp/iosApp.xcodeproj/project.xcworkspace/contents.xcworkspacedata" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../M2/PRAKTIKUM/iosApp/iosApp/Assets.xcassets/AccentColor.colorset/Contents.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../M2/PRAKTIKUM/iosApp/iosApp/Assets.xcassets/AppIcon.appiconset/Contents.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../M2/PRAKTIKUM/iosApp/iosApp/Assets.xcassets/AppIcon.appiconset/app-icon-1024.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../M2/PRAKTIKUM/iosApp/iosApp/Assets.xcassets/Contents.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../M2/PRAKTIKUM/iosApp/iosApp/ContentView.swift" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../M2/PRAKTIKUM/iosApp/iosApp/Info.plist" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../M2/PRAKTIKUM/iosApp/iosApp/Preview Content/Preview Assets.xcassets/Contents.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../M2/PRAKTIKUM/iosApp/iosApp/iOSApp.swift" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../M2/PRAKTIKUM/settings.gradle.kts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../M2/PRAKTIKUM/shared/build.gradle.kts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../M2/PRAKTIKUM/shared/src/androidHostTest/kotlin/com/example/m2/SharedLogicAndroidHostTest.kt" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../M2/PRAKTIKUM/shared/src/androidMain/kotlin/com/example/m2/Platform.android.kt" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../M2/PRAKTIKUM/shared/src/commonMain/composeResources/drawable/compose-multiplatform.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../M2/PRAKTIKUM/shared/src/commonMain/kotlin/com/example/m2/App.kt" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../M2/PRAKTIKUM/shared/src/commonMain/kotlin/com/example/m2/Greeting.kt" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../M2/PRAKTIKUM/shared/src/commonMain/kotlin/com/example/m2/GreetingUtil.kt" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../M2/PRAKTIKUM/shared/src/commonMain/kotlin/com/example/m2/Platform.kt" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../M2/PRAKTIKUM/shared/src/commonMain/kotlin/com/example/m2/coroutine/LaporanCoroutine.kt" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../M2/PRAKTIKUM/shared/src/commonMain/kotlin/com/example/m2/flow/LaporanFlow.kt" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../M2/PRAKTIKUM/shared/src/commonMain/kotlin/com/example/m2/flow/SumberLaporanPalsu.kt" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../M2/PRAKTIKUM/shared/src/commonMain/kotlin/com/example/m2/model/Laporan.kt" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../M2/PRAKTIKUM/shared/src/commonMain/kotlin/com/example/m2/model/LaporanExt.kt" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../M2/PRAKTIKUM/shared/src/commonMain/kotlin/com/example/m2/model/Main.kt" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../M2/PRAKTIKUM/shared/src/commonMain/kotlin/com/example/m2/model/StatusLaporan.kt" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../M2/PRAKTIKUM/shared/src/commonTest/kotlin/com/example/m2/SharedCommonTest.kt" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../M2/PRAKTIKUM/shared/src/iosMain/kotlin/com/example/m2/MainViewController.kt" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../M2/PRAKTIKUM/shared/src/iosMain/kotlin/com/example/m2/Platform.ios.kt" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../M2/PRAKTIKUM/shared/src/iosTest/kotlin/com/example/m2/SharedLogicIOSTest.kt" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../M2/PRAKTIKUM/shared/src/jvmMain/kotlin/com/example/m2/Platform.jvm.kt" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../M2/PRAKTIKUM/shared/src/jvmMain/kotlin/com/example/m2/coroutine/MainCoroutine.kt" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../M2/PRAKTIKUM/shared/src/jvmMain/kotlin/com/example/m2/flow/MainFlow.kt" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../M2/PRAKTIKUM/shared/src/jvmTest/kotlin/com/example/m2/SharedLogicDesktopTest.kt" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LatihanMandiri/shared/build.gradle.kts" beforeDir="false" afterPath="$PROJECT_DIR$/LatihanMandiri/shared/build.gradle.kts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../README.md" beforeDir="false" />
+    </list>
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="ClangdSettings">
+    <option name="formatViaClangd" value="false" />
+  </component>
+  <component name="ExecutionTargetManager" SELECTED_TARGET="device_and_snapshot_combo_box_target[LocalEmulator::path=C:\Users\ASUS\.android\avd\Pixel_10_Pro_XL.avd]" />
+  <component name="ExternalProjectsData">
+    <projectState path="$PROJECT_DIR$">
+      <ProjectState />
+    </projectState>
+  </component>
+  <component name="ExternalProjectsManager">
+    <system id="GRADLE">
+      <state>
+        <projects_view>
+          <tree_state>
+            <expand>
+              <path>
+                <item name="" type="6a2764b6:ExternalProjectsStructure$RootNode" />
+                <item name="MyApplication" type="f1a62948:ProjectNode" />
+              </path>
+            </expand>
+            <select />
+          </tree_state>
+        </projects_view>
+      </state>
+    </system>
+  </component>
+  <component name="Git.Settings">
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$/.." />
+  </component>
+  <component name="ProjectColorInfo"><![CDATA[{
+  "associatedIndex": 6,
+  "fromUser": false
+}]]></component>
+  <component name="ProjectId" id="3MxaxOs9I6vmj5efZGfxINSsCKM" />
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "ModuleVcsDetector.initialDetectionPerformed": "true",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.cidr.known.project.marker": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "RunOnceActivity.readMode.enableVisualFormatting": "true",
+    "cf.first.check.clang-format": "false",
+    "cidr.known.project.marker": "true",
+    "external.system.has.shared.sources": "true",
+    "git-widget-placeholder": "main",
+    "kotlin-language-version-configured": "true"
+  }
+}]]></component>
+  <component name="RunManager">
+    <configuration name="androidApp" type="AndroidRunConfigurationType" factoryName="Android App" activateToolWindowBeforeRun="false">
+      <module name="MyApplication.androidApp" />
+      <option name="ANDROID_RUN_CONFIGURATION_SCHEMA_VERSION" value="1" />
+      <option name="DEPLOY" value="true" />
+      <option name="DEPLOY_APK_FROM_BUNDLE" value="false" />
+      <option name="DEPLOY_AS_INSTANT" value="false" />
+      <option name="ARTIFACT_NAME" value="" />
+      <option name="PM_INSTALL_OPTIONS" value="" />
+      <option name="ALL_USERS" value="false" />
+      <option name="ALWAYS_INSTALL_WITH_PM" value="false" />
+      <option name="ALLOW_ASSUME_VERIFIED" value="false" />
+      <option name="CLEAR_APP_STORAGE" value="false" />
+      <option name="DYNAMIC_FEATURES_DISABLED_LIST" value="" />
+      <option name="ACTIVITY_EXTRA_FLAGS" value="" />
+      <option name="MODE" value="default_activity" />
+      <option name="RESTORE_ENABLED" value="false" />
+      <option name="RESTORE_FILE" value="" />
+      <option name="RESTORE_FRESH_INSTALL_ONLY" value="false" />
+      <option name="CLEAR_LOGCAT" value="false" />
+      <option name="SHOW_LOGCAT_AUTOMATICALLY" value="false" />
+      <option name="TARGET_SELECTION_MODE" value="DEVICE_AND_SNAPSHOT_COMBO_BOX" />
+      <option name="DEBUGGER_TYPE" value="Auto" />
+      <Auto>
+        <option name="USE_JAVA_AWARE_DEBUGGER" value="false" />
+        <option name="SHOW_STATIC_VARS" value="true" />
+        <option name="WORKING_DIR" value="" />
+        <option name="TARGET_LOGGING_CHANNELS" value="lldb process:gdb-remote packets" />
+        <option name="SHOW_OPTIMIZED_WARNING" value="true" />
+        <option name="ATTACH_ON_WAIT_FOR_DEBUGGER" value="false" />
+      </Auto>
+      <Hybrid>
+        <option name="USE_JAVA_AWARE_DEBUGGER" value="false" />
+        <option name="SHOW_STATIC_VARS" value="true" />
+        <option name="WORKING_DIR" value="" />
+        <option name="TARGET_LOGGING_CHANNELS" value="lldb process:gdb-remote packets" />
+        <option name="SHOW_OPTIMIZED_WARNING" value="true" />
+        <option name="ATTACH_ON_WAIT_FOR_DEBUGGER" value="false" />
+      </Hybrid>
+      <Java>
+        <option name="ATTACH_ON_WAIT_FOR_DEBUGGER" value="false" />
+      </Java>
+      <Native>
+        <option name="USE_JAVA_AWARE_DEBUGGER" value="false" />
+        <option name="SHOW_STATIC_VARS" value="true" />
+        <option name="WORKING_DIR" value="" />
+        <option name="TARGET_LOGGING_CHANNELS" value="lldb process:gdb-remote packets" />
+        <option name="SHOW_OPTIMIZED_WARNING" value="true" />
+        <option name="ATTACH_ON_WAIT_FOR_DEBUGGER" value="false" />
+      </Native>
+      <Profilers>
+        <option name="ADVANCED_PROFILING_ENABLED" value="false" />
+        <option name="STARTUP_PROFILING_ENABLED" value="false" />
+        <option name="STARTUP_CPU_PROFILING_ENABLED" value="false" />
+        <option name="STARTUP_CPU_PROFILING_CONFIGURATION_NAME" value="Java/Kotlin Method Trace" />
+        <option name="STARTUP_NATIVE_MEMORY_PROFILING_ENABLED" value="false" />
+        <option name="NATIVE_MEMORY_SAMPLE_RATE_BYTES" value="2048" />
+      </Profilers>
+      <option name="DEEP_LINK" value="" />
+      <option name="ACTIVITY" value="" />
+      <option name="ACTIVITY_CLASS" value="" />
+      <option name="SEARCH_ACTIVITY_IN_GLOBAL_SCOPE" value="false" />
+      <option name="SKIP_ACTIVITY_VALIDATION" value="false" />
+      <method v="2">
+        <option name="Android.Gradle.BeforeRunTask" enabled="true" />
+      </method>
+    </configuration>
+  </component>
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="914aa4ae-3287-4431-aa4a-b9404381f9c8" name="Changes" comment="" />
+      <created>1796294917544</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1796294917544</updated>
+    </task>
+    <servers />
+  </component>
+</project>
