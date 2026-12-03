@@ -5,6 +5,8 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeContentPadding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
@@ -15,6 +17,7 @@ import ui.ContohKomponen
 import ui.Judul
 import ui.Laporan
 import ui.SapaanPelapor
+import ui.TombolAksi
 
 @Composable
 @Preview
@@ -28,6 +31,7 @@ fun App() {
             modifier = Modifier
                 .safeContentPadding()
                 .fillMaxSize()
+                .verticalScroll(rememberScrollState())
                 .padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
@@ -36,6 +40,8 @@ fun App() {
             Judul(laporan = laporan)
             HorizontalDivider()
             ContohKomponen(laporan = laporan)
+            HorizontalDivider()
+            TombolAksi()
         }
     }
 }
