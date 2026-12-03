@@ -22,12 +22,13 @@ import androidx.compose.ui.unit.dp
 @Composable
 fun LabelStatus(
     status: String,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    warnaLatar: Color = Color(0xFF8C1515)
 ) {
     Box(
         modifier = modifier
             .background(
-                color = Color(0xFF8C1515),
+                color = warnaLatar,
                 shape = RoundedCornerShape(8.dp)
             )
             .padding(horizontal = 10.dp, vertical = 6.dp)
@@ -39,6 +40,23 @@ fun LabelStatus(
             fontWeight = FontWeight.Bold
         )
     }
+}
+
+@Composable
+fun LabelStatus(
+    status: StatusLaporan,
+    modifier: Modifier = Modifier
+) {
+    val warna = when (status) {
+        StatusLaporan.Baru -> Color(0xFF8C1515)
+        StatusLaporan.Diproses -> Color(0xFFE65100)
+        StatusLaporan.Selesai -> Color(0xFF2E7D32)
+    }
+    LabelStatus(
+        status = status.label,
+        modifier = modifier,
+        warnaLatar = warna
+    )
 }
 
 @Composable
