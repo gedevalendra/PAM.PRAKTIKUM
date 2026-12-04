@@ -15,7 +15,7 @@ data class FormLaporanUiState(
         }
 
     val bisaKirim: Boolean
-        get() = judul.isNotBlank() &&
+        get() = judul.isNotEmpty() &&
             lokasi.isNotBlank() &&
             !sedangMengirim
 }
