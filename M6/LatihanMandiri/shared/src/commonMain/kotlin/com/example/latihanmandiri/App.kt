@@ -34,6 +34,7 @@ import com.example.latihanmandiri.navigation.pindahTab
 import com.example.latihanmandiri.ui.DaftarScreen
 import com.example.latihanmandiri.ui.DaftarViewModel
 import com.example.latihanmandiri.ui.FormLaporanScreen
+import com.example.latihanmandiri.ui.FormLaporanViewModel
 import com.example.latihanmandiri.ui.LayarAsisten
 import com.example.latihanmandiri.ui.LayarDetail
 import com.example.latihanmandiri.ui.LayarProfil
@@ -113,7 +114,10 @@ fun LaporKampusApp() {
             }
 
             composable<RouteForm> {
+                val vm = viewModel { FormLaporanViewModel(sumber) }
+
                 FormLaporanScreen(
+                    vm = vm,
                     selesai = {
                         nav.popBackStack()
                     }

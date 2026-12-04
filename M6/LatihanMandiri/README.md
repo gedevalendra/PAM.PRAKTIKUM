@@ -54,7 +54,6 @@ Hasil pengujian : keduanya mengembalikan Content-Type application/json. Endpoint
    - Fungsi: Menghapus atau membatalkan data peminjaman ID P001
    - Kode Status Sukses: 200 OK atau 204 No Content
 
----
 
-### Uji Mode Pesawat (Keadaan Gagal + Coba Lagi)
+### Uji Mode Pesawat 
 ![Mode Pesawat On](./image/ModePesawatOn.png)

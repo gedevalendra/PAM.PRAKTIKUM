@@ -13,18 +13,17 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.latihanmandiri.components.KolomTeks
 
 @Composable
 fun FormLaporanScreen(
-    selesai: () -> Unit,
-    vm: FormLaporanViewModel = viewModel { FormLaporanViewModel() }
+    vm: FormLaporanViewModel,
+    selesai: () -> Unit
 ) {
     val state by vm.uiState.collectAsState()
 
     LaunchedEffect(state.pesan) {
-        if (state.pesan != null) selesai()
+        if (state.pesan == "Laporan terkirim") selesai()
     }
 
     Column(
@@ -56,6 +55,17 @@ fun FormLaporanScreen(
             enabled = state.bisaKirim
         ) {
             Text(if (state.sedangMengirim) "Mengirim..." else "Kirim")
+        }
+
+        state.pesan?.let { pesan ->
+            Text(
+                text = pesan,
+                color = if (pesan == "Laporan terkirim") {
+                    MaterialTheme.colorScheme.primary
+                } else {
+                    MaterialTheme.colorScheme.error
+                }
+            )
         }
     }
 }
