@@ -23,7 +23,10 @@ import androidx.navigation.toRoute
 import com.example.latihanmandiri.data.Laporan
 import com.example.latihanmandiri.data.Sumber
 import com.example.latihanmandiri.data.SumberLaporanJaringan
+import com.example.latihanmandiri.data.SumberLaporanOffline
+import com.example.latihanmandiri.data.local.DriverFactory
 import com.example.latihanmandiri.data.network.LaporanApi
+import com.example.latihanmandiri.db.LaporKampusDb
 import com.example.latihanmandiri.navigation.RouteAsisten
 import com.example.latihanmandiri.navigation.RouteBeranda
 import com.example.latihanmandiri.navigation.RouteDetail
@@ -42,16 +45,22 @@ import com.example.latihanmandiri.viewmodel.DetailViewModel
 
 @Composable
 @Preview
-fun App() {
+fun App(driverFactory: DriverFactory? = null) {
     MaterialTheme {
-        LaporKampusApp()
+        LaporKampusApp(driverFactory = driverFactory)
     }
 }
 
 @Composable
-fun LaporKampusApp() {
-    val sumber: Sumber<Laporan> = remember {
-        SumberLaporanJaringan(LaporanApi())
+fun LaporKampusApp(driverFactory: DriverFactory? = null) {
+    val sumber: Sumber<Laporan> = remember(driverFactory) {
+        val api = LaporanApi()
+        if (driverFactory != null) {
+            val db = LaporKampusDb(driverFactory.createDriver())
+            SumberLaporanOffline(db = db, api = api)
+        } else {
+            SumberLaporanJaringan(api)
+        }
     }
     val nav = rememberNavController()
 
