@@ -1,55 +1,63 @@
 package com.example.latihanmandiri.ui
 
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.viewmodel.compose.viewModel
 
 @Composable
 fun FormLaporanScreen(
-    selesai: () -> Unit
+    selesai: () -> Unit,
+    vm: FormLaporanViewModel = viewModel { FormLaporanViewModel() }
 ) {
-    var judul by remember {
-        mutableStateOf("")
+    val state by vm.uiState.collectAsState()
+
+    LaunchedEffect(state.pesan) {
+        if (state.pesan != null) selesai()
     }
 
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .padding(16.dp)
+            .padding(16.dp),
+        verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
         Text(
             text = "Form Laporan",
             style = MaterialTheme.typography.headlineMedium
         )
 
-        Spacer(modifier = Modifier.height(12.dp))
-
         OutlinedTextField(
-            value = judul,
-            onValueChange = { judul = it },
-            label = { Text("Judul laporan") }
+            value = state.judul,
+            onValueChange = vm::ubahJudul,
+            label = { Text("Judul laporan") },
+            modifier = Modifier.fillMaxWidth()
         )
 
-        Spacer(modifier = Modifier.height(16.dp))
+        OutlinedTextField(
+            value = state.lokasi,
+            onValueChange = vm::ubahLokasi,
+            label = { Text("Lokasi") },
+            modifier = Modifier.fillMaxWidth()
+        )
 
         Button(
-            onClick = selesai,
-            enabled = judul.isNotBlank()
+            onClick = vm::kirim,
+            enabled = state.bisaKirim
         ) {
-            Text("Selesai")
+            Text(if (state.sedangMengirim) "Mengirim..." else "Kirim")
         }
     }
 }

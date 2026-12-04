@@ -1,0 +1,13 @@
+package com.example.latihanmandiri.ui
+
+data class FormLaporanUiState(
+    val judul: String = "",
+    val lokasi: String = "",
+    val sedangMengirim: Boolean = false,
+    val pesan: String? = null
+) {
+    val bisaKirim: Boolean
+        get() = !sedangMengirim &&
+            judul.trim().length >= 3 &&
+            lokasi.isNotBlank()
+}
