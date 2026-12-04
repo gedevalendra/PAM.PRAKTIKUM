@@ -9,6 +9,5 @@ fun pindahTab(nav: NavController, rute: Any) {
             saveState = true
         }
         launchSingleTop = true
-        restoreState = true
     }
 }
