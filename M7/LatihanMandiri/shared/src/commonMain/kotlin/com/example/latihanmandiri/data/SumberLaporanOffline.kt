@@ -39,11 +39,12 @@ class SumberLaporanOffline(
             .map { rows -> rows.map { it.keModel() } }
 
     suspend fun segarkan() {
-        // URUTAN DIBALIK SEMENTARA (untuk uji Nomor 4): hapus dulu baru ambil dari server
-        queries.hapusSemua()
+        // 1. Ambil data terbaru dari server terlebih dahulu
         val terbaru = api.semua().map { it.keLaporan() }
 
+        // 2. Setelah sukses, ganti isi tabel lokal secara atomik dalam transaksi
         db.transaction {
+            queries.hapusSemua()
             terbaru.forEachIndexed { index, item ->
                 queries.simpan(
                     id = item.id.toLong(),
