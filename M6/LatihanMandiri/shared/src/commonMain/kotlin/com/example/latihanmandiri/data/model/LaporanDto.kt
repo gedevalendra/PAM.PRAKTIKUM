@@ -1,5 +1,6 @@
 package com.example.latihanmandiri.data.model
 
+import com.example.latihanmandiri.data.Laporan
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 
@@ -28,4 +29,15 @@ data class LaporanDto(
 data class LaporanBaruDto(
     @SerialName("title") val judul: String,
     @SerialName("body") val lokasi: String
+)
+
+fun LaporanDto.keLaporan(): Laporan = Laporan(
+    id = id,
+    judul = judul,
+    lokasi = lokasi,
+    status = when (status) {
+        "Diproses" -> if (petugas.isNullOrBlank()) "Diproses" else "Diproses ($petugas)"
+        "Selesai" -> if (catatan.isNullOrBlank()) "Selesai" else "Selesai ($catatan)"
+        else -> "Baru"
+    }
 )
