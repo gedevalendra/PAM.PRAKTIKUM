@@ -4,12 +4,15 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.safeContentPadding
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.navigation.compose.NavHost
+import androidx.navigation.compose.composable
+import androidx.navigation.compose.rememberNavController
+import androidx.navigation.toRoute
+import com.example.latihanmandiri.navigation.RouteBeranda
+import com.example.latihanmandiri.navigation.RouteDetail
+import com.example.latihanmandiri.navigation.RouteForm
 import com.example.latihanmandiri.ui.FormLaporanScreen
 import com.example.latihanmandiri.ui.LayarDaftar
 import com.example.latihanmandiri.ui.LayarDetail
@@ -26,25 +29,40 @@ fun App() {
 
 @Composable
 fun LaporKampusApp() {
-    var layar by remember { mutableStateOf("daftar") }
-    var detailId by remember { mutableStateOf(0) }
+    val nav = rememberNavController()
 
-    when (layar) {
-        "daftar" -> LayarDaftar(
-            bukaDetail = { id ->
-                detailId = id
-                layar = "detail"
-            },
-            bukaForm = { layar = "form" }
-        )
+    NavHost(
+        navController = nav,
+        startDestination = RouteBeranda
+    ) {
+        composable<RouteBeranda> {
+            LayarDaftar(
+                bukaDetail = { id ->
+                    nav.navigate(RouteDetail(id))
+                },
+                bukaForm = {
+                    nav.navigate(RouteForm)
+                }
+            )
+        }
 
-        "detail" -> LayarDetail(
-            id = detailId,
-            kembali = { layar = "daftar" }
-        )
+        composable<RouteDetail> { entry ->
+            val route: RouteDetail = entry.toRoute()
 
-        "form" -> FormLaporanScreen(
-            selesai = { layar = "daftar" }
-        )
+            LayarDetail(
+                id = route.id,
+                kembali = {
+                    nav.popBackStack()
+                }
+            )
+        }
+
+        composable<RouteForm> {
+            FormLaporanScreen(
+                selesai = {
+                    nav.popBackStack()
+                }
+            )
+        }
     }
 }
