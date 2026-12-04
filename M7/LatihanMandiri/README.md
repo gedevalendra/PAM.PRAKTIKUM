@@ -1,5 +1,3 @@
-# Dokumentasi Latihan Mandiri Minggu 7
-
 ## Uji Mode Pesawat
 ![Uji Mode Pesawat](./image/ujiModePesawat.png)
 

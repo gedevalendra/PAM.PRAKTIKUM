@@ -1,0 +1,9 @@
+CREATE TABLE laporan (
+    id INTEGER NOT NULL PRIMARY KEY,
+    judul TEXT NOT NULL,
+    lokasi TEXT NOT NULL,
+    status TEXT NOT NULL
+);
+
+semua:
+SELECT * FROM laporan ORDER BY id DESC;
