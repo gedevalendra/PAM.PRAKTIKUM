@@ -9,7 +9,7 @@ import kotlinx.serialization.json.Json
 fun buatClient() = HttpClient {
     install(ContentNegotiation) {
         json(Json {
-            ignoreUnknownKeys = true
+            ignoreUnknownKeys = false
         })
     }
 
