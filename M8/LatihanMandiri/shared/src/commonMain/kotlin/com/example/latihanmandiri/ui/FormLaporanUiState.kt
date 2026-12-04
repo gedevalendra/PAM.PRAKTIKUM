@@ -3,6 +3,7 @@ package com.example.latihanmandiri.ui
 data class FormLaporanUiState(
     val judul: String = "",
     val lokasi: String = "",
+    val foto: ByteArray? = null,
     val sedangMengirim: Boolean = false,
     val pesan: String? = null
 ) {

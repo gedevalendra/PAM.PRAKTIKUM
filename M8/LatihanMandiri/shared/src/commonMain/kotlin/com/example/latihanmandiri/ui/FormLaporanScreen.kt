@@ -14,6 +14,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.example.latihanmandiri.components.KolomTeks
+import com.example.latihanmandiri.platform.TombolAmbilFoto
 
 @Composable
 fun FormLaporanScreen(
@@ -49,6 +50,14 @@ fun FormLaporanScreen(
             value = state.lokasi,
             onValueChange = vm::ubahLokasi
         )
+
+        TombolAmbilFoto(
+            onFoto = vm::lampirkanFoto
+        )
+
+        state.foto?.let { bytes ->
+            Text("Foto terlampir, ${bytes.size / 1024} KB")
+        }
 
         Button(
             onClick = vm::kirim,
