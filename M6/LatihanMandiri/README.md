@@ -1,35 +1,18 @@
-This is a Kotlin Multiplatform project targeting Android, iOS, Desktop (JVM).
+# Dokumentasi Latihan Mandiri Minggu 6
 
-* [/iosApp](./iosApp/iosApp) contains an iOS application. Even if you’re sharing your UI with Compose Multiplatform,
-  you need this entry point for your iOS app. This is also where you should add SwiftUI code for your project.
+## Bagian 1 — Nomor 1: DevTools Tab Network di Tiga Situs
 
-* [/shared](./shared/src) is for code that will be shared across your Compose Multiplatform applications.
-  It contains several subfolders:
-  - [commonMain](./shared/src/commonMain/kotlin) is for code that’s common for all targets.
-  - Other folders are for Kotlin code that will be compiled for only the platform indicated in the folder name.
-    For example, if you want to use Apple’s CoreCrypto for the iOS part of your Kotlin app,
-    the [iosMain](./shared/src/iosMain/kotlin) folder would be the right place for such calls.
-    Similarly, if you want to edit the Desktop (JVM) specific part, the [jvmMain](./shared/src/jvmMain/kotlin)
-    folder is the appropriate location.
+### 1. JSONPlaceholder
+`GET` `https://jsonplaceholder.typicode.com/users/1` → `200 OK`
 
-### Running the apps
+![Respon JSONPlaceholder](../image/Respon-jsonplaceholder.typicode.png)
 
-Use the run configurations provided by the run widget in your IDE's toolbar. You can also use these commands and options:
+### 2. GitHub API
+`GET` `https://api.github.com/users/octocat` → `200 OK`
 
-- Android app: `./gradlew :androidApp:assembleDebug`
-- Desktop app:
-  - Hot reload: `./gradlew :desktopApp:hotRun --auto`
-  - Standard run: `./gradlew :desktopApp:run`
-- iOS app: open the [/iosApp](./iosApp) directory in Xcode and run it from there.
+![Respon GitHub API](../image/Respon-api.github.png)
 
-### Running tests
+### 3. Google
+`GET` `https://www.google.com/` → `200 OK`
 
-Use the run button in your IDE's editor gutter, or run tests using Gradle tasks:
-
-- Android tests: `./gradlew :shared:testAndroidHostTest`
-- Desktop tests: `./gradlew :shared:jvmTest`
-- iOS tests: `./gradlew :shared:iosSimulatorArm64Test`
-
----
-
-Learn more about [Kotlin Multiplatform](https://www.jetbrains.com/help/kotlin-multiplatform-dev/get-started.html)…
+![Respon Google](../image/Respon-google.png)
