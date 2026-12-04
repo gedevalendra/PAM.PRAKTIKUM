@@ -4,6 +4,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.latihanmandiri.data.Laporan
 import com.example.latihanmandiri.data.Sumber
+import com.example.latihanmandiri.data.SumberLaporanOffline
 import com.example.latihanmandiri.data.pesanUntuk
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -18,12 +19,32 @@ class FormLaporanViewModel(
     private val _uiState = MutableStateFlow(FormLaporanUiState())
     val uiState = _uiState.asStateFlow()
 
-    fun ubahJudul(teks: String) = _uiState.update {
-        it.copy(judul = teks.take(40), pesan = null)
+    init {
+        if (sumber is SumberLaporanOffline) {
+            sumber.ambilDraf()?.let { (judulTersimpan, lokasiTersimpan) ->
+                _uiState.update {
+                    it.copy(judul = judulTersimpan, lokasi = lokasiTersimpan)
+                }
+            }
+        }
     }
 
-    fun ubahLokasi(teks: String) = _uiState.update {
-        it.copy(lokasi = teks, pesan = null)
+    fun ubahJudul(teks: String) {
+        val baru = teks.take(40)
+        _uiState.update { it.copy(judul = baru, pesan = null) }
+        simpanDrafOtomatis()
+    }
+
+    fun ubahLokasi(teks: String) {
+        _uiState.update { it.copy(lokasi = teks, pesan = null) }
+        simpanDrafOtomatis()
+    }
+
+    private fun simpanDrafOtomatis() {
+        if (sumber is SumberLaporanOffline) {
+            val state = _uiState.value
+            sumber.simpanDraf(state.judul, state.lokasi)
+        }
     }
 
     fun kirim() {
@@ -42,6 +63,9 @@ class FormLaporanViewModel(
                         status = "Baru"
                     )
                 )
+                if (sumber is SumberLaporanOffline) {
+                    sumber.hapusDraf()
+                }
                 FormLaporanUiState(pesan = "Laporan terkirim")
             } catch (e: CancellationException) {
                 throw e
