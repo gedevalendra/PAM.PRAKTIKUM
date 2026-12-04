@@ -6,3 +6,6 @@
 
 ## Uji Setelah Dibuka Ulang (Draf Hilang)
 ![Uji Setelah Dibuka Ulang](./image/ujiSetelahDibukaUlang.png)
+
+## Uji Buka Dalam Mode Pesawat (Offline-First)
+![Uji Buka Dalam Mode Pesawat](./image/ujiBukaDalamModePesawat.png)
