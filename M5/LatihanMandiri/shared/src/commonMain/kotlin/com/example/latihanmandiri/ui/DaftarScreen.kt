@@ -15,7 +15,8 @@ import androidx.compose.ui.unit.dp
 @Composable
 fun LayarDaftar(
     bukaDetail: (Int) -> Unit,
-    bukaForm: () -> Unit
+    bukaForm: () -> Unit,
+    ujiStringRouteError: () -> Unit = {}
 ) {
     Column(
         modifier = Modifier
@@ -49,6 +50,14 @@ fun LayarDaftar(
             onClick = bukaForm
         ) {
             Text("Buat Laporan")
+        }
+
+        Spacer(modifier = Modifier.height(8.dp))
+
+        Button(
+            onClick = ujiStringRouteError
+        ) {
+            Text("Uji Rute String (detail/abc)")
         }
     }
 }

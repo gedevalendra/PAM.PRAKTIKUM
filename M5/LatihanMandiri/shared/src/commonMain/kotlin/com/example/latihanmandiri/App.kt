@@ -14,10 +14,12 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavDestination.Companion.hasRoute
+import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
+import androidx.navigation.navArgument
 import androidx.navigation.toRoute
 import com.example.latihanmandiri.navigation.RouteAsisten
 import com.example.latihanmandiri.navigation.RouteBeranda
@@ -80,7 +82,25 @@ fun LaporKampusApp() {
                     },
                     bukaForm = {
                         nav.navigate(RouteForm)
+                    },
+                    ujiStringRouteError = {
+                        nav.navigate("detail/abc")
                     }
+                )
+            }
+
+            // Rute string sementara untuk uji crash Nomor 4
+            composable(
+                route = "detail/{id}",
+                arguments = listOf(navArgument("id") { type = NavType.IntType })
+            ) { entry ->
+                val id = entry.arguments?.getInt("id") ?: 0
+                val vm = viewModel(key = "detail_str_$id") { DetailViewModel(id) }
+                val state by vm.uiState.collectAsState()
+                LayarDetail(
+                    state = state,
+                    ubahStatus = vm::ubahStatus,
+                    kembali = { nav.popBackStack() }
                 )
             }
 
