@@ -36,6 +36,17 @@ fun DaftarScreen(
         when (val s = state) {
             DaftarUiState.Memuat -> CircularProgressIndicator()
 
+            DaftarUiState.Kosong -> Column(
+                modifier = Modifier.padding(16.dp),
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.spacedBy(12.dp)
+            ) {
+                Text("Belum ada laporan")
+                Button(onClick = bukaForm) {
+                    Text("Buat Laporan")
+                }
+            }
+
             is DaftarUiState.Berhasil -> LayarDaftar(
                 daftar = s.laporan,
                 bukaDetail = bukaDetail,
