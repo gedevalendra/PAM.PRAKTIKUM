@@ -15,7 +15,7 @@ sealed class DetailUiState {
     data object TidakDitemukan : DetailUiState()
 }
 
-class DetailViewModel(id: Int) : ViewModel() {
+class DetailViewModel(private val id: Int) : ViewModel() {
     val uiState: StateFlow<DetailUiState> = PenyimpananLaporan.daftar
         .map { semua ->
             val laporan = semua.find { it.id == id }
@@ -30,4 +30,8 @@ class DetailViewModel(id: Int) : ViewModel() {
             started = SharingStarted.WhileSubscribed(5000),
             initialValue = DetailUiState.Memuat
         )
+
+    fun ubahStatus(statusBaru: String) {
+        PenyimpananLaporan.ubahStatus(id = id, statusBaru = statusBaru)
+    }
 }

@@ -93,6 +93,7 @@ fun LaporKampusApp() {
 
                 LayarDetail(
                     state = state,
+                    ubahStatus = vm::ubahStatus,
                     kembali = {
                         nav.popBackStack()
                     }
