@@ -28,4 +28,28 @@
    - Content-Length: 2 bytes
    - Body: JSON kosong {} karena data dengan ID 999 tidak ditemukan di server
 
-Kesimpulan: Keduanya sama-sama mengembalikan Content-Type application/json. Endpoint /users/1 berhasil mengembalikan data lengkap (200 OK), sedangkan /users/999 gagal menemukan data (404 Not Found) sehingga body-nya kosong {}.
+Hasil pengujian : keduanya mengembalikan Content-Type application/json. Endpoint /users/1 berhasil mengembalikan data lengkap (200 OK), sedangkan /users/999 gagal menemukan data (404 Not Found) sehingga body-nya kosong {}.
+
+---
+
+### Tabel REST Entitas Utama Proyek Kelompok
+
+1. GET /peminjaman
+   - Fungsi: Mengambil semua daftar pengajuan peminjaman ruang kelas dan LAB
+   - Kode Status Sukses: 200 OK
+
+2. GET /peminjaman/P001
+   - Fungsi: Mengambil detail satu peminjaman berdasarkan ID (contoh: P001)
+   - Kode Status Sukses: 200 OK (atau 404 Not Found jika ID tidak ada)
+
+3. POST /peminjaman
+   - Fungsi: Membuat atau mengajukan peminjaman ruang kelas atau LAB baru
+   - Kode Status Sukses: 201 Created
+
+4. PUT /peminjaman/P001
+   - Fungsi: Mengubah atau memperbarui data peminjaman ID P001
+   - Kode Status Sukses: 200 OK
+
+5. DELETE /peminjaman/P001
+   - Fungsi: Menghapus atau membatalkan data peminjaman ID P001
+   - Kode Status Sukses: 200 OK atau 204 No Content
