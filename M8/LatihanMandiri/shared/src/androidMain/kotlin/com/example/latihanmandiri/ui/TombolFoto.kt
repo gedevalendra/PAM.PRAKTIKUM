@@ -1,23 +1,29 @@
 package com.example.latihanmandiri.ui
 
 import android.Manifest
+import android.content.Intent
 import android.graphics.Bitmap
+import android.net.Uri
+import android.provider.Settings
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 
 @Composable
 fun TombolFoto(onFoto: (Bitmap?) -> Unit) {
+    val context = LocalContext.current
     var ditolak by remember { mutableStateOf(false) }
 
     val kamera = rememberLauncherForActivityResult(
@@ -47,6 +53,18 @@ fun TombolFoto(onFoto: (Bitmap?) -> Unit) {
                 text = "Tanpa foto, laporan tetap terkirim.",
                 color = MaterialTheme.colorScheme.error
             )
+
+            OutlinedButton(
+                onClick = {
+                    val intent = Intent(
+                        Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
+                        Uri.fromParts("package", context.packageName, null)
+                    )
+                    context.startActivity(intent)
+                }
+            ) {
+                Text("Buka Pengaturan")
+            }
         }
     }
 }
