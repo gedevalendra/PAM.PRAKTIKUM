@@ -30,9 +30,9 @@ fun LayarDaftar(
         Spacer(modifier = Modifier.height(16.dp))
 
         Button(
-            onClick = { bukaDetail(27) }
+            onClick = { bukaDetail(7) }
         ) {
-            Text("Lihat Detail Laporan 27")
+            Text("Lihat Detail Laporan 7")
         }
 
         Spacer(modifier = Modifier.height(8.dp))
