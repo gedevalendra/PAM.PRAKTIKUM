@@ -12,6 +12,7 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         enableEdgeToEdge()
         super.onCreate(savedInstanceState)
+        AndroidAppContext.context = applicationContext
 
         setContent {
             App(driverFactory = DriverFactory(applicationContext))

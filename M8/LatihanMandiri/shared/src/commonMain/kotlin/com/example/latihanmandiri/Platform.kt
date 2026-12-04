@@ -5,3 +5,6 @@ interface Platform {
 }
 
 expect fun getPlatform(): Platform
+
+// Getar 200 ms. Hanya bergetar sungguhan di Android dan iOS.
+expect fun vibrate()
