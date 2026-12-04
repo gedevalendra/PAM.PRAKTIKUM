@@ -10,6 +10,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.lifecycle.viewmodel.compose.viewModel
@@ -19,6 +20,10 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.toRoute
+import com.example.latihanmandiri.data.Laporan
+import com.example.latihanmandiri.data.Sumber
+import com.example.latihanmandiri.data.SumberLaporanJaringan
+import com.example.latihanmandiri.data.network.LaporanApi
 import com.example.latihanmandiri.navigation.RouteAsisten
 import com.example.latihanmandiri.navigation.RouteBeranda
 import com.example.latihanmandiri.navigation.RouteDetail
@@ -26,9 +31,10 @@ import com.example.latihanmandiri.navigation.RouteForm
 import com.example.latihanmandiri.navigation.RouteProfil
 import com.example.latihanmandiri.navigation.TAB
 import com.example.latihanmandiri.navigation.pindahTab
+import com.example.latihanmandiri.ui.DaftarScreen
+import com.example.latihanmandiri.ui.DaftarViewModel
 import com.example.latihanmandiri.ui.FormLaporanScreen
 import com.example.latihanmandiri.ui.LayarAsisten
-import com.example.latihanmandiri.ui.LayarDaftar
 import com.example.latihanmandiri.ui.LayarDetail
 import com.example.latihanmandiri.ui.LayarProfil
 import com.example.latihanmandiri.viewmodel.DetailViewModel
@@ -43,6 +49,9 @@ fun App() {
 
 @Composable
 fun LaporKampusApp() {
+    val sumber: Sumber<Laporan> = remember {
+        SumberLaporanJaringan(LaporanApi())
+    }
     val nav = rememberNavController()
 
     Scaffold(
@@ -74,7 +83,10 @@ fun LaporKampusApp() {
             modifier = Modifier.padding(padding)
         ) {
             composable<RouteBeranda> {
-                LayarDaftar(
+                val vm = viewModel { DaftarViewModel(sumber) }
+
+                DaftarScreen(
+                    vm = vm,
                     bukaDetail = { id ->
                         nav.navigate(RouteDetail(id))
                     },

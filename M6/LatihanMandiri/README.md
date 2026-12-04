@@ -2,17 +2,17 @@
 ### 1. JSONPlaceholder
 `GET` `https://jsonplaceholder.typicode.com/users/1` -> `200 OK`
 
-![Respon JSONPlaceholder](../image/Respon-jsonplaceholder.typicode.png)
+![Respon JSONPlaceholder](./image/Respon-jsonplaceholder.typicode.png)
 
 ### 2. GitHub API
 `GET` `https://api.github.com/users/octocat` -> `200 OK`
 
-![Respon GitHub API](../image/Respon-api.github.png)
+![Respon GitHub API](./image/Respon-api.github.png)
 
 ### 3. Google
 `GET` `https://www.google.com/` -> `200 OK`
 
-![Respon Google](../image/Respon-google.png)
+![Respon Google](./image/Respon-google.png)
 
 ---
 
@@ -53,3 +53,8 @@ Hasil pengujian : keduanya mengembalikan Content-Type application/json. Endpoint
 5. DELETE /peminjaman/P001
    - Fungsi: Menghapus atau membatalkan data peminjaman ID P001
    - Kode Status Sukses: 200 OK atau 204 No Content
+
+---
+
+### Uji Mode Pesawat (Keadaan Gagal + Coba Lagi)
+![Mode Pesawat On](./image/ModePesawatOn.png)
