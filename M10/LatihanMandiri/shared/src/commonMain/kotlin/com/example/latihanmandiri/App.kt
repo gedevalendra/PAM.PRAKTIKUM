@@ -31,6 +31,8 @@ import com.example.latihanmandiri.data.local.DriverFactory
 import com.example.latihanmandiri.data.network.LaporanApi
 import com.example.latihanmandiri.data.network.buatClient
 import com.example.latihanmandiri.db.LaporKampusDb
+import com.example.latihanmandiri.di.buatDataModule
+import com.example.latihanmandiri.di.uiModule
 import com.example.latihanmandiri.navigation.RouteAsisten
 import com.example.latihanmandiri.navigation.RouteBeranda
 import com.example.latihanmandiri.navigation.RouteDetail
@@ -47,6 +49,7 @@ import com.example.latihanmandiri.ui.LayarAsisten
 import com.example.latihanmandiri.ui.LayarDetail
 import com.example.latihanmandiri.ui.LayarProfil
 import com.example.latihanmandiri.viewmodel.DetailViewModel
+import org.koin.compose.KoinApplication
 
 @Composable
 @Preview
@@ -54,11 +57,18 @@ fun App(
     driverFactory: DriverFactory? = null,
     geminiApiKey: String = ""
 ) {
-    MaterialTheme {
-        LaporKampusApp(
-            driverFactory = driverFactory,
-            geminiApiKey = geminiApiKey
+    KoinApplication(application = {
+        modules(
+            buatDataModule(driverFactory = driverFactory, geminiApiKey = geminiApiKey),
+            uiModule
         )
+    }) {
+        MaterialTheme {
+            LaporKampusApp(
+                driverFactory = driverFactory,
+                geminiApiKey = geminiApiKey
+            )
+        }
     }
 }
 
