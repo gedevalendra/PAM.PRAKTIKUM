@@ -15,7 +15,10 @@ class MainActivity : ComponentActivity() {
         AndroidAppContext.context = applicationContext
 
         setContent {
-            App(driverFactory = DriverFactory(applicationContext))
+            App(
+                driverFactory = DriverFactory(applicationContext),
+                geminiApiKey = BuildConfig.GEMINI_API_KEY
+            )
         }
     }
 }

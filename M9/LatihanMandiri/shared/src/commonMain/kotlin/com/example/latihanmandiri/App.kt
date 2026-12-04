@@ -20,6 +20,7 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.toRoute
+import com.example.latihanmandiri.ai.AsistenGemini
 import com.example.latihanmandiri.ai.AsistenLaporan
 import com.example.latihanmandiri.ai.AsistenPalsu
 import com.example.latihanmandiri.data.Laporan
@@ -28,6 +29,7 @@ import com.example.latihanmandiri.data.SumberLaporanJaringan
 import com.example.latihanmandiri.data.SumberLaporanOffline
 import com.example.latihanmandiri.data.local.DriverFactory
 import com.example.latihanmandiri.data.network.LaporanApi
+import com.example.latihanmandiri.data.network.buatClient
 import com.example.latihanmandiri.db.LaporKampusDb
 import com.example.latihanmandiri.navigation.RouteAsisten
 import com.example.latihanmandiri.navigation.RouteBeranda
@@ -48,14 +50,23 @@ import com.example.latihanmandiri.viewmodel.DetailViewModel
 
 @Composable
 @Preview
-fun App(driverFactory: DriverFactory? = null) {
+fun App(
+    driverFactory: DriverFactory? = null,
+    geminiApiKey: String = ""
+) {
     MaterialTheme {
-        LaporKampusApp(driverFactory = driverFactory)
+        LaporKampusApp(
+            driverFactory = driverFactory,
+            geminiApiKey = geminiApiKey
+        )
     }
 }
 
 @Composable
-fun LaporKampusApp(driverFactory: DriverFactory? = null) {
+fun LaporKampusApp(
+    driverFactory: DriverFactory? = null,
+    geminiApiKey: String = ""
+) {
     val sumber: Sumber<Laporan> = remember(driverFactory) {
         val api = LaporanApi()
         if (driverFactory != null) {
@@ -65,7 +76,10 @@ fun LaporKampusApp(driverFactory: DriverFactory? = null) {
             SumberLaporanJaringan(api)
         }
     }
-    val asisten: AsistenLaporan = remember { AsistenPalsu() }
+    // Ganti satu baris ini untuk menukar AsistenPalsu <-> AsistenGemini <-> AsistenGagal
+    val asisten: AsistenLaporan = remember(geminiApiKey) {
+        AsistenGemini(buatClient(), geminiApiKey)
+    }
     val nav = rememberNavController()
 
     Scaffold(
