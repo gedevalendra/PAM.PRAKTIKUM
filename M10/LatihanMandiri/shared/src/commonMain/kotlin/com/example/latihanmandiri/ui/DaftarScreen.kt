@@ -20,12 +20,13 @@ import androidx.compose.ui.unit.dp
 import com.example.latihanmandiri.components.KartuLaporan
 import com.example.latihanmandiri.components.SapaanPelapor
 import com.example.latihanmandiri.data.Laporan
+import org.koin.compose.viewmodel.koinViewModel
 
 @Composable
 fun DaftarScreen(
-    vm: DaftarViewModel,
     bukaDetail: (Int) -> Unit,
-    bukaForm: () -> Unit
+    bukaForm: () -> Unit,
+    vm: DaftarViewModel = koinViewModel()
 ) {
     val state by vm.uiState.collectAsState()
 
