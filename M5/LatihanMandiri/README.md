@@ -9,3 +9,6 @@
 
 ## Uji Data Tidak Ditemukan
 ![Uji Data Tidak Ditemukan](./image/ujiDataTidakDitemukan.png)
+
+## Mengubah Status Laporan Menjadi Selesai
+![Mengubah Status Laporan Menjadi Selesai](./image/mengubahStatusLaporan-selesai.png)
