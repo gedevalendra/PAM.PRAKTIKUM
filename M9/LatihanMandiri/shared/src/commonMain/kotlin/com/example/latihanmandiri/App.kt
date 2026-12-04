@@ -20,6 +20,8 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.toRoute
+import com.example.latihanmandiri.ai.AsistenLaporan
+import com.example.latihanmandiri.ai.AsistenPalsu
 import com.example.latihanmandiri.data.Laporan
 import com.example.latihanmandiri.data.Sumber
 import com.example.latihanmandiri.data.SumberLaporanJaringan
@@ -34,6 +36,7 @@ import com.example.latihanmandiri.navigation.RouteForm
 import com.example.latihanmandiri.navigation.RouteProfil
 import com.example.latihanmandiri.navigation.TAB
 import com.example.latihanmandiri.navigation.pindahTab
+import com.example.latihanmandiri.ui.AsistenViewModel
 import com.example.latihanmandiri.ui.DaftarScreen
 import com.example.latihanmandiri.ui.DaftarViewModel
 import com.example.latihanmandiri.ui.FormLaporanScreen
@@ -62,6 +65,7 @@ fun LaporKampusApp(driverFactory: DriverFactory? = null) {
             SumberLaporanJaringan(api)
         }
     }
+    val asisten: AsistenLaporan = remember { AsistenPalsu() }
     val nav = rememberNavController()
 
     Scaffold(
@@ -134,7 +138,8 @@ fun LaporKampusApp(driverFactory: DriverFactory? = null) {
             }
 
             composable<RouteAsisten> {
-                LayarAsisten()
+                val vm = viewModel { AsistenViewModel(asisten) }
+                LayarAsisten(vm = vm)
             }
 
             composable<RouteProfil> {
