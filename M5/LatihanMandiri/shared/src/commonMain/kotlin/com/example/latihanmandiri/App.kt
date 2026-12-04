@@ -23,6 +23,7 @@ import com.example.latihanmandiri.navigation.RouteDetail
 import com.example.latihanmandiri.navigation.RouteForm
 import com.example.latihanmandiri.navigation.RouteProfil
 import com.example.latihanmandiri.navigation.TAB
+import com.example.latihanmandiri.navigation.pindahTab
 import com.example.latihanmandiri.ui.FormLaporanScreen
 import com.example.latihanmandiri.ui.LayarAsisten
 import com.example.latihanmandiri.ui.LayarDaftar
@@ -50,8 +51,7 @@ fun LaporKampusApp() {
                     NavigationBarItem(
                         selected = entry?.destination?.hasRoute(tab.rute::class) == true,
                         onClick = {
-                            // Navigate polos (belum pakai pindahTab)
-                            nav.navigate(tab.rute)
+                            pindahTab(nav, tab.rute)
                         },
                         icon = {
                             Icon(
