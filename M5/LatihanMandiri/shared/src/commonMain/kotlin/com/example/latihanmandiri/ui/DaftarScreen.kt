@@ -38,6 +38,14 @@ fun LayarDaftar(
         Spacer(modifier = Modifier.height(8.dp))
 
         Button(
+            onClick = { bukaDetail(99) }
+        ) {
+            Text("Uji Detail ID 99 (Tidak Ada)")
+        }
+
+        Spacer(modifier = Modifier.height(8.dp))
+
+        Button(
             onClick = bukaForm
         ) {
             Text("Buat Laporan")
